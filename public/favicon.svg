@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DataPalace Icon">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#0066ff"/>
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="32 14 14 23 32 32 50 23 32 14"/>
+    <polyline points="14 33 32 42 50 33"/>
+    <polyline points="14 43 32 52 50 43"/>
+  </g>
+</svg>
