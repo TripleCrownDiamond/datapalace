@@ -6,62 +6,62 @@ const SERVICE_CATALOG = [
     {
         slug: 'multilingual-translation-services',
         title: 'Multilingual Translation Services',
-        description: 'High-quality translations in 50+ languages by native linguists and industry specialists.',
+        description: 'Native translation in 50+ languages.',
     },
     {
         slug: 'localization',
         title: 'Localization',
-        description: 'Full cultural adaptation of your content, products, and user experience.',
+        description: 'Cultural adaptation for products and content.',
     },
     {
         slug: 'machine-translation-post-editing-mtpe',
         title: 'Machine Translation Post-Editing',
-        description: 'Human-enhanced machine translations for tone, clarity, and accuracy.',
+        description: 'Human-edited MT for clarity and tone.',
     },
     {
         slug: 'proofreading-and-editing',
         title: 'Proofreading & Editing',
-        description: 'Professional polishing of content to ensure fluency, grammar, and tone.',
+        description: 'Polished grammar, style, and fluency.',
     },
     {
         slug: 'transcription',
         title: 'Transcription',
-        description: 'Accurate transcriptions of audio and video tailored to your formatting needs.',
+        description: 'Accurate audio and video transcription.',
     },
     {
         slug: 'interpretation',
         title: 'Interpretation',
-        description: 'Real-time language interpretation for meetings, conferences, and negotiations.',
+        description: 'Live interpretation for meetings and events.',
     },
     {
         slug: 'multilingual-customer-support-service',
         title: 'Multilingual Customer Support',
-        description: '24/7 customer service by multilingual human agents across time zones.',
+        description: '24/7 multilingual human support.',
     },
     {
         slug: 'data-annotation',
         title: 'Data Annotation',
-        description: 'High-quality labeled data for AI & machine learning across all formats.',
+        description: 'Reliable labeling for AI and ML.',
     },
     {
         slug: 'subtitling-and-voiceover',
         title: 'Subtitling & Voiceover',
-        description: 'Localized subtitles and authentic voiceovers by native speakers.',
+        description: 'Native subtitles and voiceovers.',
     },
     {
         slug: 'content-writing',
         title: 'Content Writing',
-        description: 'SEO-optimized and brand-aligned content for blogs, products, and more.',
+        description: 'SEO content aligned to your brand.',
     },
     {
         slug: 'data-entry-management',
         title: 'Data Entry & Management',
-        description: 'Accurate and confidential data processing, cataloging, and CRM updates.',
+        description: 'Secure data entry and CRM updates.',
     },
     {
         slug: 'qa-testing',
         title: 'QA & Testing',
-        description: 'Comprehensive language and UX testing for flawless global user experience.',
+        description: 'Language and UX QA for global releases.',
     },
 ];
 
@@ -86,15 +86,15 @@ export default function Services({ brand, pages, servicePages, contactInfo }) {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         {SERVICE_CATALOG.map((service) => (
-                            <article key={service.slug} className="service-card p-8 border rounded-2xl flex flex-col">
-                                <div className="w-12 h-12 rounded-xl bg-[#0066FF]/10 flex items-center justify-center mb-6">
-                                    <iconify-icon icon={serviceIconFor(service.slug)} className="text-2xl text-[#0066FF]"></iconify-icon>
+                            <article key={service.slug} className="service-card p-4 border rounded-xl flex flex-col">
+                                <div className="w-8 h-8 rounded-lg bg-[#0066FF]/10 flex items-center justify-center mb-3">
+                                    <iconify-icon icon={serviceIconFor(service.slug)} className="text-lg text-[#0066FF]"></iconify-icon>
                                 </div>
-                                <h3 className="text-xl font-bold mb-3 text-[var(--text-primary)]">{service.title}</h3>
-                                <p className="text-[var(--text-secondary)] leading-relaxed mb-8">{service.description}</p>
-                                <Link href={resolveServiceHref(service.slug, servicePages || [])} className="mt-auto inline-flex items-center gap-2 text-[#0066FF] font-bold hover:gap-3 transition-all">
+                                <h3 className="text-[0.95rem] font-semibold mb-1.5 text-[var(--text-primary)] leading-snug">{service.title}</h3>
+                                <p className="text-xs text-[var(--text-secondary)] leading-snug mb-3">{service.description}</p>
+                                <Link href={resolveServiceHref(service.slug, servicePages || [])} className="mt-auto inline-flex items-center gap-1.5 text-[#0066FF] text-sm font-semibold hover:gap-2 transition-all">
                                     View More
                                     <iconify-icon icon="lucide:arrow-right"></iconify-icon>
                                 </Link>
