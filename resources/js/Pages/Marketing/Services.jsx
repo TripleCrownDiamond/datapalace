@@ -76,15 +76,26 @@ export default function Services({ brand, pages, servicePages, contactInfo }) {
         <MarketingLayout title="Services" brand={brand} contactInfo={contactInfo}>
             <main className="pt-32 pb-24 md:pt-44 md:pb-32">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="max-w-4xl mb-14">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-[12px] font-bold tracking-widest uppercase mb-6">
-                            Our Services
+                    <section className="relative overflow-hidden rounded-[2rem] border border-[var(--border-color)] mb-14 min-h-[380px] md:min-h-[460px]">
+                        <img
+                            src="/images/services-hero-network.jpg"
+                            alt="Global service network"
+                            className="absolute inset-0 h-full w-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/40"></div>
+
+                        <div className="relative z-10 h-full flex items-end p-8 md:p-12 lg:p-14">
+                            <div className="max-w-3xl">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[12px] font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
+                                    Our Services
+                                </div>
+                                <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-5">Our Services</h1>
+                                <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-2xl">
+                                    From translation to data annotation, we deliver people-powered solutions that scale with your vision.
+                                </p>
+                            </div>
                         </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] mb-6">Our Services</h1>
-                        <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-                            From translation to data annotation, we deliver people-powered solutions that scale with your vision.
-                        </p>
-                    </div>
+                    </section>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         {SERVICE_CATALOG.map((service) => (

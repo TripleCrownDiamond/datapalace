@@ -26,13 +26,26 @@ export default function About({ brand, pages, contactInfo }) {
         <MarketingLayout title="About Us" brand={brand} contactInfo={contactInfo}>
             <main className="pt-32 pb-24 md:pt-44 md:pb-32">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="max-w-4xl mb-14">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-[12px] font-bold tracking-widest uppercase mb-6">
-                            About Data Palace
+                    <section className="relative overflow-hidden rounded-[2rem] border border-[var(--border-color)] mb-14 min-h-[380px] md:min-h-[460px]">
+                        <img
+                            src="/images/about-hero-team.jpg"
+                            alt="Data Palace multilingual experts collaborating"
+                            className="absolute inset-0 h-full w-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/55 to-black/35"></div>
+
+                        <div className="relative z-10 h-full flex items-end p-8 md:p-12 lg:p-14">
+                            <div className="max-w-3xl">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[12px] font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
+                                    About Data Palace
+                                </div>
+                                <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-5">{about.title || 'About Us'}</h1>
+                                <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-2xl">
+                                    We Speak Human - Everywhere. At Data Palace, we make it possible for companies to go global without losing their voice.
+                                </p>
+                            </div>
                         </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] mb-6">{about.title || 'About Us'}</h1>
-                        <p className="text-lg text-[var(--text-secondary)] leading-relaxed">We Speak Human - Everywhere. At Data Palace, we make it possible for companies to go global without losing their voice.</p>
-                    </div>
+                    </section>
 
                     <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
                         <article className="lg:col-span-7 glass-card rounded-3xl p-8 md:p-10">

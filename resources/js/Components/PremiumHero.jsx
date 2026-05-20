@@ -46,6 +46,14 @@ export default function PremiumHero() {
         transform: `translate3d(${pointer.x * 6}px, ${pointer.y * -8}px, 0)`,
     };
 
+    const tagDStyle = {
+        transform: `translate3d(${pointer.x * -6}px, ${pointer.y * -6}px, 0)`,
+    };
+
+    const tagEStyle = {
+        transform: `translate3d(${pointer.x * 7}px, ${pointer.y * 6}px, 0)`,
+    };
+
     return (
         <>
             <section
@@ -160,8 +168,8 @@ export default function PremiumHero() {
                                         className="absolute top-1/4 right-0 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
                                         style={{ animationDuration: '4s' }}
                                     >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">FR-CA</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">Localized</span>
+                                        <span className="text-[10px] font-bold text-[#0066FF]">FR</span>
+                                        <span className="text-[10px] text-[var(--text-secondary)]">French</span>
                                     </div>
                                 </div>
                                 <div style={tagBStyle} className="hero-tag-wrap">
@@ -169,8 +177,8 @@ export default function PremiumHero() {
                                         className="absolute bottom-1/3 left-0 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
                                         style={{ animationDuration: '5s', animationDelay: '1s' }}
                                     >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">EN-GB</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">QA Verified</span>
+                                        <span className="text-[10px] font-bold text-[#0066FF]">PL</span>
+                                        <span className="text-[10px] text-[var(--text-secondary)]">Polish</span>
                                     </div>
                                 </div>
                                 <div style={tagCStyle} className="hero-tag-wrap">
@@ -178,8 +186,26 @@ export default function PremiumHero() {
                                         className="absolute top-1/2 left-1/4 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
                                         style={{ animationDuration: '6s', animationDelay: '0.5s' }}
                                     >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">ZH-CN</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">Annotated</span>
+                                        <span className="text-[10px] font-bold text-[#0066FF]">IT</span>
+                                        <span className="text-[10px] text-[var(--text-secondary)]">Italian</span>
+                                    </div>
+                                </div>
+                                <div style={tagDStyle} className="hero-tag-wrap">
+                                    <div
+                                        className="absolute top-8 left-1/2 -translate-x-1/2 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
+                                        style={{ animationDuration: '5.8s', animationDelay: '0.8s' }}
+                                    >
+                                        <span className="text-[10px] font-bold text-[#0066FF]">PT-EU</span>
+                                        <span className="text-[10px] text-[var(--text-secondary)]">Portuguese (EU)</span>
+                                    </div>
+                                </div>
+                                <div style={tagEStyle} className="hero-tag-wrap">
+                                    <div
+                                        className="absolute bottom-10 right-10 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
+                                        style={{ animationDuration: '6.3s', animationDelay: '1.1s' }}
+                                    >
+                                        <span className="text-[10px] font-bold text-[#0066FF]">PT-BR</span>
+                                        <span className="text-[10px] text-[var(--text-secondary)]">Portuguese (BR)</span>
                                     </div>
                                 </div>
                             </div>
