@@ -22,7 +22,6 @@ export default function ServiceDetail({ brand, navigation, pages, servicePages, 
                 <div className="mx-auto max-w-7xl px-6 pb-16">
                     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">Service detail</p>
                     <h1 className="mt-4 max-w-4xl font-['Sora'] text-4xl font-bold text-[var(--text-primary)] md:text-6xl">{service?.title}</h1>
-                    <p className="mt-6 max-w-3xl text-lg text-[var(--text-secondary)]">{service?.excerpt}</p>
                     <div className="mt-8 flex flex-wrap gap-3">
                         <Link href="/contact" className="rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-bold uppercase tracking-[0.13em] text-white">
                             Contact us
@@ -42,13 +41,7 @@ export default function ServiceDetail({ brand, navigation, pages, servicePages, 
                                 <p className="text-[var(--text-secondary)]">{item}</p>
                             </article>
                         ))}
-                    </div>
-
-                    <article className="mt-8 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-7">
-                        <h2 className="font-['Sora'] text-2xl font-semibold text-[var(--text-primary)]">Overview</h2>
-                        <p className="mt-4 leading-relaxed text-[var(--text-secondary)]">{service?.summary}</p>
-                    </article>
-
+                    </div>`r`n
                     <section className="mt-10 rounded-3xl border border-[var(--accent)]/30 bg-[var(--accent)]/10 p-6 md:p-8">
                         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
                             <div className="xl:col-span-7">
