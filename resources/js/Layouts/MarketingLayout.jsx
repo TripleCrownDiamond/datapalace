@@ -165,7 +165,7 @@ export default function MarketingLayout({ title, children, brand, contactInfo })
 
                 <main id="content">{children}</main>
 
-                <footer className="bg-[var(--header-bg)] border-t border-[var(--border-color)] py-16 md:py-24 font-['Plus_Jakarta_Sans',_sans-serif]">
+                <footer className="bg-[var(--header-bg)] py-16 md:py-24 font-['Plus_Jakarta_Sans',_sans-serif]">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                             <div>

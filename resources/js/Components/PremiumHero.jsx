@@ -178,11 +178,6 @@ export default function PremiumHero() {
                     </div>
                 </div>
             </section>
-
-            <div className="hero-scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
-                <div className="w-px h-12 bg-gradient-to-b from-[#0066FF] to-transparent"></div>
-                <span className="text-[10px] font-bold tracking-[0.3em] uppercase">Scroll</span>
-            </div>
         </>
     );
 }

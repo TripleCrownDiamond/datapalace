@@ -95,31 +95,6 @@ const STEP_CONTENT = [
     },
 ];
 
-const INDUSTRY_PILLS = [
-    'General',
-    'iGaming & Video Games',
-    'Automotive',
-    'Telecommunications',
-    'Media & Entertainment',
-    'Tourism',
-    'Technical',
-    'Finance & Banking',
-    'Engineering',
-    'Software and IT',
-    'Education & E-learning',
-    'Electronics & Home Appliance',
-    'Hotel & Hospitality',
-    'Medical & Healthcare',
-    'Cosmetics & Beauty',
-    'Marketing & Advertising',
-    'Literary',
-    'Art',
-    'Food & Catering',
-    'Industrial Manufacturing',
-    'Energy & Environment',
-    'Shipping',
-];
-
 const WECHAT_QR_IMAGE = 'https://datapalace.com/wp-content/uploads/2025/05/wechat-datapalace.jpg';
 
 const resolveServiceHref = (slug, servicePages = []) => {
@@ -192,24 +167,6 @@ export default function Home({ brand, servicePages, contactInfo }) {
     return (
         <MarketingLayout title="Home" brand={brand} contactInfo={{ email, phone, address }}>
             <PremiumHero />
-
-            <section className="pb-10">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="industry-marquee-shell">
-                        <div className="industry-marquee-track">
-                            {[0, 1].map((loop) => (
-                                <div key={loop} className="industry-marquee-row">
-                                    {INDUSTRY_PILLS.map((item) => (
-                                        <span key={`${loop}-${item}`} className="industry-pill-chip">
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
 
             <section className="pb-14">
                 <div className="max-w-7xl mx-auto px-6">
