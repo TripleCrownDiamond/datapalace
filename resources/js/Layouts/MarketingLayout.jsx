@@ -29,6 +29,8 @@ const normalizePhone = (phone) => {
     return phone.includes('7534') ? '+1 (920) 349-2232' : phone;
 };
 
+const toTelHref = (phone) => `tel:${phone.replace(/[^+\d]/g, '')}`;
+
 const getPreferredTheme = () => {
     if (typeof window === 'undefined') {
         return 'dark';
@@ -119,7 +121,7 @@ export default function MarketingLayout({ title, children, brand, contactInfo })
                                     <LinkOrAnchor
                                         key={item.label}
                                         href={item.href}
-                                        className={`nav-link relative text-sm font-medium transition-colors whitespace-nowrap ${isActive(url, item.href) ? 'nav-link-active text-[var(--text-primary)]' : 'text-slate-400 hover:text-[var(--text-primary)]'}`}
+                                        className={`nav-link relative text-sm font-medium transition-colors whitespace-nowrap ${isActive(url, item.href) ? 'nav-link-active text-[var(--accent)]' : 'text-slate-400 hover:text-[var(--text-primary)]'}`}
                                     >
                                         {item.label}
                                     </LinkOrAnchor>
@@ -151,7 +153,7 @@ export default function MarketingLayout({ title, children, brand, contactInfo })
                                         key={`mobile-${item.label}`}
                                         href={item.href}
                                         onClick={() => setMobileMenuOpen(false)}
-                                        className={`px-2 py-2 rounded-md text-sm font-medium transition-colors ${isActive(url, item.href) ? 'text-[var(--text-primary)] bg-[var(--bg-secondary)]/60' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]/50'}`}
+                                        className={`px-2 py-2 rounded-md text-sm font-medium transition-colors ${isActive(url, item.href) ? 'text-[var(--accent)] bg-[var(--accent)]/10' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]/50'}`}
                                     >
                                         {item.label}
                                     </LinkOrAnchor>
@@ -171,7 +173,7 @@ export default function MarketingLayout({ title, children, brand, contactInfo })
                                     <img src={footerLogoSrc} alt={`${brand?.name ?? 'DataPalace'} logo`} className="h-8 w-auto" loading="lazy" decoding="async" />
                                 </div>
                                 <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-8 max-w-xs">
-                                    Your trusted multilingual outsourcing partner. We help tech-driven companies scale globally through translation, localization, data services, and more, in 50+ languages and across all time zones.
+                                    Your trusted multilingual outsourcing partner. We help tech-driven companies scale globally through translation, localization, data services, and more, in 30+ languages and across all time zones.
                                 </p>
                                 <div className="flex items-center gap-3 text-sm">
                                     <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="social-link-icon">
@@ -212,8 +214,8 @@ export default function MarketingLayout({ title, children, brand, contactInfo })
                             <div>
                                 <h4 className="text-[var(--text-primary)] font-semibold text-sm mb-6 uppercase tracking-widest">Contact & Address</h4>
                                 <div className="space-y-3 text-sm text-[var(--text-secondary)]">
-                                    <p className="footer-contact-line"><iconify-icon icon="lucide:mail" className="footer-contact-icon"></iconify-icon><span>{email}</span></p>
-                                    <p className="footer-contact-line"><iconify-icon icon="lucide:phone" className="footer-contact-icon"></iconify-icon><span>{phone}</span></p>
+                                    <p className="footer-contact-line"><iconify-icon icon="lucide:mail" className="footer-contact-icon"></iconify-icon><a href={`mailto:${email}`} className="contact-action-link">{email}</a></p>
+                                    <p className="footer-contact-line"><iconify-icon icon="lucide:phone" className="footer-contact-icon"></iconify-icon><a href={toTelHref(phone)} className="contact-action-link">{phone}</a></p>
                                     <p className="footer-contact-line"><iconify-icon icon="lucide:map-pin" className="footer-contact-icon"></iconify-icon><span>{address}</span></p>
                                 </div>
                             </div>

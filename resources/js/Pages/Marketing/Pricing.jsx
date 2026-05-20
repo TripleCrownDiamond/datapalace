@@ -66,7 +66,7 @@ export default function Pricing({ brand, pages, servicePages, contactInfo }) {
                             <div className="flex items-baseline gap-1"><span className="text-4xl font-extrabold text-[var(--text-primary)]">Custom</span></div>
                         </div>
                         <ul className="space-y-4 mb-10 text-sm flex-1">
-                            <li className="flex items-start gap-3"><iconify-icon icon="lucide:check" className="text-[#0066FF] mt-0.5"></iconify-icon><span className="text-[var(--text-secondary)]">50+ Languages</span></li>
+                            <li className="flex items-start gap-3"><iconify-icon icon="lucide:check" className="text-[#0066FF] mt-0.5"></iconify-icon><span className="text-[var(--text-secondary)]">30+ Languages</span></li>
                             <li className="flex items-start gap-3"><iconify-icon icon="lucide:check" className="text-[#0066FF] mt-0.5"></iconify-icon><span className="text-[var(--text-secondary)]">Unlimited Capacity</span></li>
                             <li className="flex items-start gap-3"><iconify-icon icon="lucide:check" className="text-[#0066FF] mt-0.5"></iconify-icon><span className="text-[var(--text-secondary)]">24/7 Dedicated Support</span></li>
                             <li className="flex items-start gap-3"><iconify-icon icon="lucide:check" className="text-[#0066FF] mt-0.5"></iconify-icon><span className="text-[var(--text-secondary)]">Custom Integrations & SLA</span></li>

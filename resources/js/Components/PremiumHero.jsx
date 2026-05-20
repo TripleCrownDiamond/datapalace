@@ -3,6 +3,21 @@ import { useRef, useState } from 'react';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+const LANGUAGE_TAGS = [
+    { code: 'FR-CA', label: 'CANADA', tx: 9, ty: 6, position: 'top-6 right-8', duration: '4.6s', delay: '0s' },
+    { code: 'EN-GB', label: 'UNITED KINGDOM', tx: -9, ty: 8, position: 'bottom-6 left-8', duration: '5.4s', delay: '0.4s' },
+    { code: 'ZH-CN', label: 'CHINA', tx: 7, ty: -9, position: 'top-1/2 right-2', duration: '5.9s', delay: '0.7s' },
+    { code: 'EN-US', label: 'UNITED STATES', tx: 10, ty: 7, position: 'top-1/4 right-0', duration: '4s', delay: '0s' },
+    { code: 'US', label: 'UNITED STATES', tx: -8, ty: 9, position: 'bottom-1/3 left-0', duration: '5s', delay: '1s' },
+    { code: 'GB', label: 'UNITED KINGDOM', tx: 6, ty: -8, position: 'top-1/2 left-1/4', duration: '6s', delay: '0.5s' },
+    { code: 'CN', label: 'CHINA', tx: -6, ty: -6, position: 'top-8 left-1/2 -translate-x-1/2', duration: '5.8s', delay: '0.8s' },
+    { code: 'FR-FR', label: 'FRANCE', tx: 7, ty: 6, position: 'top-14 right-24', duration: '5.2s', delay: '0.3s' },
+    { code: 'PL-PL', label: 'POLAND', tx: -7, ty: 5, position: 'bottom-16 left-10', duration: '6.4s', delay: '0.9s' },
+    { code: 'IT-IT', label: 'ITALY', tx: 8, ty: -5, position: 'top-1/3 left-6', duration: '5.6s', delay: '0.6s' },
+    { code: 'PT-PT', label: 'PORTUGAL', tx: -5, ty: 7, position: 'bottom-7 right-20', duration: '6.1s', delay: '1.2s' },
+    { code: 'PT-BR', label: 'BRAZIL', tx: 5, ty: -7, position: 'top-1/2 right-6', duration: '5.9s', delay: '1.4s' },
+];
+
 export default function PremiumHero() {
     const sectionRef = useRef(null);
     const [pointer, setPointer] = useState({ x: 0, y: 0 });
@@ -32,26 +47,6 @@ export default function PremiumHero() {
 
     const glowStyle = {
         transform: `translate3d(${pointer.x * 22}px, ${pointer.y * 16}px, 0)`,
-    };
-
-    const tagAStyle = {
-        transform: `translate3d(${pointer.x * 10}px, ${pointer.y * 7}px, 0)`,
-    };
-
-    const tagBStyle = {
-        transform: `translate3d(${pointer.x * -8}px, ${pointer.y * 9}px, 0)`,
-    };
-
-    const tagCStyle = {
-        transform: `translate3d(${pointer.x * 6}px, ${pointer.y * -8}px, 0)`,
-    };
-
-    const tagDStyle = {
-        transform: `translate3d(${pointer.x * -6}px, ${pointer.y * -6}px, 0)`,
-    };
-
-    const tagEStyle = {
-        transform: `translate3d(${pointer.x * 7}px, ${pointer.y * 6}px, 0)`,
     };
 
     return (
@@ -163,51 +158,21 @@ export default function PremiumHero() {
                                     </g>
                                 </svg>
 
-                                <div style={tagAStyle} className="hero-tag-wrap">
+                                {LANGUAGE_TAGS.map((tag) => (
                                     <div
-                                        className="absolute top-1/4 right-0 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
-                                        style={{ animationDuration: '4s' }}
+                                        key={tag.code}
+                                        className="hero-tag-wrap"
+                                        style={{ transform: `translate3d(${pointer.x * tag.tx}px, ${pointer.y * tag.ty}px, 0)` }}
                                     >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">FR</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">French</span>
+                                        <div
+                                            className={`absolute ${tag.position} hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce`}
+                                            style={{ animationDuration: tag.duration, animationDelay: tag.delay }}
+                                        >
+                                            <span className="text-[10px] font-bold text-[#0066FF]">{tag.code}</span>
+                                            <span className="text-[10px] text-[var(--text-secondary)]">{tag.label}</span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div style={tagBStyle} className="hero-tag-wrap">
-                                    <div
-                                        className="absolute bottom-1/3 left-0 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
-                                        style={{ animationDuration: '5s', animationDelay: '1s' }}
-                                    >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">PL</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">Polish</span>
-                                    </div>
-                                </div>
-                                <div style={tagCStyle} className="hero-tag-wrap">
-                                    <div
-                                        className="absolute top-1/2 left-1/4 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
-                                        style={{ animationDuration: '6s', animationDelay: '0.5s' }}
-                                    >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">IT</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">Italian</span>
-                                    </div>
-                                </div>
-                                <div style={tagDStyle} className="hero-tag-wrap">
-                                    <div
-                                        className="absolute top-8 left-1/2 -translate-x-1/2 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
-                                        style={{ animationDuration: '5.8s', animationDelay: '0.8s' }}
-                                    >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">PT-EU</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">Portuguese (EU)</span>
-                                    </div>
-                                </div>
-                                <div style={tagEStyle} className="hero-tag-wrap">
-                                    <div
-                                        className="absolute bottom-10 right-10 hero-tag-chip px-3 py-1.5 rounded-sm flex items-center gap-2 shadow-2xl animate-bounce"
-                                        style={{ animationDuration: '6.3s', animationDelay: '1.1s' }}
-                                    >
-                                        <span className="text-[10px] font-bold text-[#0066FF]">PT-BR</span>
-                                        <span className="text-[10px] text-[var(--text-secondary)]">Portuguese (BR)</span>
-                                    </div>
-                                </div>
+                                ))}
                             </div>
                         </div>
                     </div>

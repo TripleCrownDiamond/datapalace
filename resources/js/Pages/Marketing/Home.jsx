@@ -7,7 +7,7 @@ import { serviceIconFor } from '@/lib/content';
 
 const ABOUT_PARAGRAPHS = [
     'At Data Palace, we facilitate global expansion of technology-enabled businesses with efficient, people-focused outsourcing in translation and localization, content development, data annotation and more.',
-    'With 50+ languages and several time zones represented in the team, we assist you in transcending barriers and establishing trust with cultures. Whether you are starting in new markets or overseeing multilingual operations, we fit in with your workflow and enhance your global voice.',
+    'With 30+ languages and several time zones represented in the team, we assist you in transcending barriers and establishing trust with cultures. Whether you are starting in new markets or overseeing multilingual operations, we fit in with your workflow and enhance your global voice.',
     'We believe in partnership, transparency and long-term value. Because behind each great product is a message that resonates in every language.',
     'Break borders, not your workflow. Team up with Data Palace and let your message speak every language, everywhere.',
     'Ready to scale smarter? Partner with Data Palace and power your global growth today.',
@@ -17,7 +17,7 @@ const SERVICE_CATALOG = [
     {
         slug: 'multilingual-translation-services',
         title: 'Multilingual Translation Services',
-        description: 'Native translation in 50+ languages.',
+        description: 'Native translation in 30+ languages.',
     },
     {
         slug: 'localization',
@@ -139,6 +139,8 @@ const normalizePhone = (phone) => {
 
     return phone;
 };
+
+const toTelHref = (phone) => `tel:${phone.replace(/[^+\d]/g, '')}`;
 
 const firstErrorMessage = (errors = {}) => errors.feedback || errors.name || errors.email || errors.message || 'Please review the form and try again.';
 
@@ -301,8 +303,8 @@ export default function Home({ brand, servicePages, contactInfo }) {
                                         />
                                     </div>
                                     <div className="space-y-2 text-sm text-[var(--text-secondary)] min-w-0">
-                                        <p className="contact-meta-line"><iconify-icon icon="lucide:mail" className="contact-meta-icon"></iconify-icon><span>{email}</span></p>
-                                        <p className="contact-meta-line"><iconify-icon icon="lucide:phone" className="contact-meta-icon"></iconify-icon><span>{phone}</span></p>
+                                        <p className="contact-meta-line"><iconify-icon icon="lucide:mail" className="contact-meta-icon"></iconify-icon><a href={`mailto:${email}`} className="contact-action-link">{email}</a></p>
+                                        <p className="contact-meta-line"><iconify-icon icon="lucide:phone" className="contact-meta-icon"></iconify-icon><a href={toTelHref(phone)} className="contact-action-link">{phone}</a></p>
                                         <p className="contact-meta-line"><iconify-icon icon="lucide:map-pin" className="contact-meta-icon"></iconify-icon><span>{address}</span></p>
                                     </div>
                                 </div>

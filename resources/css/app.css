@@ -123,6 +123,14 @@ body {
     width: 100%;
 }
 
+.nav-link-active {
+    color: var(--accent) !important;
+}
+
+.nav-link-active::after {
+    width: 100%;
+}
+
 .service-card {
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     background-color: var(--bg-secondary);
@@ -571,6 +579,18 @@ details[open] summary iconify-icon {
     font-size: 0.95rem;
     flex-shrink: 0;
 }
+
+.contact-action-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+.contact-action-link:hover {
+    color: #3b82f6;
+    text-decoration: underline;
+}
 .partnering-grid {
     position: relative;
 }
@@ -942,6 +962,18 @@ details[open] summary iconify-icon {
 
 :root[data-theme='light'] .nav-link:hover:not(.nav-link-active) {
     color: #0f172a !important;
+}
+
+:root[data-theme='light'] .nav-link-active {
+    color: #0052cc !important;
+}
+
+:root[data-theme='light'] .contact-action-link {
+    color: #0052cc;
+}
+
+:root[data-theme='light'] .contact-action-link:hover {
+    color: #003d99;
 }
 
 :root[data-theme='light'] .service-card,

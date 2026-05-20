@@ -13,6 +13,8 @@ const normalizePhone = (phone) => {
     return phone.includes('7534') ? '+1 (920) 349-2232' : phone;
 };
 
+const toTelHref = (phone) => `tel:${phone.replace(/[^+\d]/g, '')}`;
+
 const firstErrorMessage = (errors = {}) => errors.feedback || errors.name || errors.email || errors.message || 'Please review the form and try again.';
 
 export default function Contact({ brand, contactInfo }) {
@@ -86,8 +88,8 @@ export default function Contact({ brand, contactInfo }) {
                                     />
                                 </div>
                                 <div className="space-y-2 text-sm text-[var(--text-secondary)] min-w-0">
-                                    <p className="contact-meta-line"><iconify-icon icon="lucide:mail" className="contact-meta-icon"></iconify-icon><span>{email}</span></p>
-                                    <p className="contact-meta-line"><iconify-icon icon="lucide:phone" className="contact-meta-icon"></iconify-icon><span>{phone}</span></p>
+                                    <p className="contact-meta-line"><iconify-icon icon="lucide:mail" className="contact-meta-icon"></iconify-icon><a href={`mailto:${email}`} className="contact-action-link">{email}</a></p>
+                                    <p className="contact-meta-line"><iconify-icon icon="lucide:phone" className="contact-meta-icon"></iconify-icon><a href={toTelHref(phone)} className="contact-action-link">{phone}</a></p>
                                     <p className="contact-meta-line"><iconify-icon icon="lucide:map-pin" className="contact-meta-icon"></iconify-icon><span>{address}</span></p>
                                 </div>
                             </div>

@@ -2,6 +2,22 @@ import { Link } from '@inertiajs/react';
 import MarketingLayout from '@/Layouts/MarketingLayout';
 
 const cleanListItem = (item = '') => item.replace(/^\s*-+\s*/, '').trim();
+const normalizeText = (value = '') => value.replace(/\s+/g, ' ').replace(/[.,;:!?]+$/g, '').trim().toLowerCase();
+
+const dedupeTextItems = (items = []) => {
+    const seen = new Set();
+
+    return items.filter((item) => {
+        const key = normalizeText(item);
+
+        if (!key || seen.has(key)) {
+            return false;
+        }
+
+        seen.add(key);
+        return true;
+    });
+};
 
 const FALLBACK_HIGHLIGHTS = [
     'We Speak Human - Everywhere.',
@@ -11,7 +27,7 @@ const FALLBACK_HIGHLIGHTS = [
 ];
 
 const FALLBACK_VALUES = [
-    '50+ language pairs, powered by native experts',
+    '30+ language pairs, powered by native experts',
     'Industry-savvy linguists who speak your business',
     'Secure and reliable, with quality built in',
     'Flexible, client-first partnerships - we grow with you',
@@ -19,8 +35,8 @@ const FALLBACK_VALUES = [
 
 export default function About({ brand, pages, contactInfo }) {
     const about = pages?.['about-us'] ?? {};
-    const highlights = (about.highlights && about.highlights.length ? about.highlights : FALLBACK_HIGHLIGHTS);
-    const values = (about.listItems && about.listItems.length ? about.listItems.map(cleanListItem) : FALLBACK_VALUES);
+    const highlights = dedupeTextItems(about.highlights && about.highlights.length ? about.highlights : FALLBACK_HIGHLIGHTS);
+    const values = dedupeTextItems(about.listItems && about.listItems.length ? about.listItems.map(cleanListItem) : FALLBACK_VALUES);
 
     return (
         <MarketingLayout title="About Us" brand={brand} contactInfo={contactInfo}>

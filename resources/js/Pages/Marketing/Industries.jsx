@@ -63,15 +63,26 @@ export default function Industries({ brand, pages, industries, contactInfo }) {
         <MarketingLayout title="Industries" brand={brand} contactInfo={contactInfo}>
             <main className="pt-32 pb-24 md:pt-44 md:pb-32">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="max-w-4xl mb-12">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0066FF]/10 border border-[#0066FF]/20 text-[#0066FF] text-[12px] font-bold tracking-widest uppercase mb-6">
-                            Industries
+                    <section className="relative overflow-hidden rounded-[2rem] border border-[var(--border-color)] mb-12 min-h-[360px] md:min-h-[430px]">
+                        <img
+                            src="/images/industries-hero-handshake.jpg"
+                            alt="Data Palace industry partnerships"
+                            className="absolute inset-0 h-full w-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/55 to-black/35"></div>
+
+                        <div className="relative z-10 h-full flex items-end p-8 md:p-12 lg:p-14">
+                            <div className="max-w-3xl">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[12px] font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
+                                    Industries
+                                </div>
+                                <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-5">Empowering Global Communication Across Industries</h1>
+                                <p className="text-base md:text-lg text-white/90 leading-relaxed max-w-2xl">
+                                    Whether in tech, gaming, or finance, our language solutions adapt to the demands of every industry we serve.
+                                </p>
+                            </div>
                         </div>
-                        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-[var(--text-primary)] mb-6">Empowering Global Communication Across Industries</h1>
-                        <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-                            Whether in healthcare, gaming, or finance, our language solutions adapt to the demands of every industry we serve.
-                        </p>
-                    </div>
+                    </section>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-14">
                         {merged.map((industry) => (

@@ -62,7 +62,7 @@ export default function Infrastructure({ brand, pages, servicePages, contactInfo
 
                 <section className="max-w-7xl mx-auto px-6 mb-28">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div className="glass-card p-8 rounded-2xl"><iconify-icon icon="lucide:languages" className="text-3xl text-[#0066FF] mb-6"></iconify-icon><div className="text-4xl font-extrabold mb-2">50+</div><div className="font-bold mb-2">Languages</div></div>
+                        <div className="glass-card p-8 rounded-2xl"><iconify-icon icon="lucide:languages" className="text-3xl text-[#0066FF] mb-6"></iconify-icon><div className="text-4xl font-extrabold mb-2">30+</div><div className="font-bold mb-2">Languages</div></div>
                         <div className="glass-card p-8 rounded-2xl"><iconify-icon icon="lucide:clock" className="text-3xl text-[#0066FF] mb-6"></iconify-icon><div className="text-4xl font-extrabold mb-2">24/7</div><div className="font-bold mb-2">Operations</div></div>
                         <div className="glass-card p-8 rounded-2xl"><iconify-icon icon="lucide:users" className="text-3xl text-[#0066FF] mb-6"></iconify-icon><div className="text-4xl font-extrabold mb-2">Global</div><div className="font-bold mb-2">Teams</div></div>
                         <div className="glass-card p-8 rounded-2xl"><iconify-icon icon="lucide:activity" className="text-3xl text-[#0066FF] mb-6"></iconify-icon><div className="text-4xl font-extrabold mb-2">{servicePages?.length || 0}</div><div className="font-bold mb-2">Service Nodes</div></div>

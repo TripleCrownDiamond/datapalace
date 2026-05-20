@@ -6,7 +6,7 @@ const SERVICE_CATALOG = [
     {
         slug: 'multilingual-translation-services',
         title: 'Multilingual Translation Services',
-        description: 'Native translation in 50+ languages.',
+        description: 'Native translation in 30+ languages.',
     },
     {
         slug: 'localization',

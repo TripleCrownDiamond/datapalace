@@ -21,8 +21,8 @@ export default function LegalNotice({ brand, contactInfo }) {
 
                         <article className="space-y-3">
                             <h2 className="text-2xl font-bold text-[var(--text-primary)]">Contact Information</h2>
-                            <p className="text-[var(--text-secondary)] leading-relaxed">Email: <a href="mailto:contact@datapalace.com" className="text-[#0066FF] hover:underline">contact@datapalace.com</a></p>
-                            <p className="text-[var(--text-secondary)] leading-relaxed">Phone: +1 (920) 349-2232</p>
+                            <p className="text-[var(--text-secondary)] leading-relaxed">Email: <a href="mailto:contact@datapalace.com" className="contact-action-link">contact@datapalace.com</a></p>
+                            <p className="text-[var(--text-secondary)] leading-relaxed">Phone: <a href="tel:+19203492232" className="text-[#0066FF] hover:underline">+1 (920) 349-2232</a></p>
                             <p className="text-[var(--text-secondary)] leading-relaxed">Address: 7534 Wheeler drive orland Park Illinois 60462</p>
                         </article>
 
